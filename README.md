@@ -1,6 +1,6 @@
 # MCP Sports Coach — Strava & Garmin
 
-Serveur MCP (Model Context Protocol) qui connecte Claude à tes comptes **Strava** et **Garmin Connect** pour analyser tes activités sportives, ton sommeil, ta récupération et bien plus.
+Serveur MCP (Model Context Protocol) qui connecte Claude aux comptes **Strava** et **Garmin Connect** pour analyser les activités sportives, le sommeil, la récupération et bien plus.
 
 ## Outils disponibles
 
@@ -31,33 +31,33 @@ Serveur MCP (Model Context Protocol) qui connecte Claude à tes comptes **Strava
 
 ### 1. Cloner et installer
 ```bash
-git clone https://github.com/ton-pseudo/mcp-strava.git
+git clone https://github.com/Naten79/mcp-strava.git
 cd mcp-strava
 uv sync
 ```
 
 ### 2. Configurer les credentials Strava
-Copie `.env.example` en `.env` et remplis tes credentials Strava :
+Copier `.env.example` en `.env` et renseigner les credentials Strava :
 ```bash
 cp .env.example .env
 ```
 ```env
-STRAVA_CLIENT_ID=ton_client_id
-STRAVA_CLIENT_SECRET=ton_client_secret
+STRAVA_CLIENT_ID=client_id
+STRAVA_CLIENT_SECRET=client_secret
 ```
 
-> Trouve ces valeurs sur [strava.com/settings/api](https://www.strava.com/settings/api).
-> Règle l'**Authorization Callback Domain** sur `localhost`.
+> Ces valeurs sont disponibles sur [strava.com/settings/api](https://www.strava.com/settings/api).
+> Régler l'**Authorization Callback Domain** sur `localhost`.
 
 ### 3. (Optionnel) Authentifier Garmin
-Lance ce script une seule fois en terminal pour sauvegarder ton token Garmin localement :
+Lancer ce script une seule fois en terminal pour sauvegarder le token Garmin localement :
 ```bash
 uv run garmin_login.py
 ```
-Tes identifiants Garmin ne transitent jamais par Claude.
+Les identifiants Garmin ne transitent jamais par Claude.
 
 ### 4. Configurer Claude Desktop
-Ajoute ceci dans ta config Claude Desktop (`claude_desktop_config.json`) :
+Ajouter la configuration suivante dans `claude_desktop_config.json` :
 ```json
 {
   "mcpServers": {
@@ -71,7 +71,7 @@ Ajoute ceci dans ta config Claude Desktop (`claude_desktop_config.json`) :
 ```
 
 ### 5. Authentifier Strava dans Claude
-Au premier lancement, utilise l'outil `authenticate` dans Claude. Une fenêtre Strava s'ouvre, tu autorises, et c'est bon pour toujours.
+Au premier lancement, utiliser l'outil `authenticate` dans Claude. Une fenêtre Strava s'ouvre pour autoriser l'accès, puis le token est sauvegardé localement.
 
 ## Sécurité
 - Le fichier `.env` (credentials API) n'est jamais commité
